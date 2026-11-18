@@ -23,7 +23,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2">
           <Scissors className="h-5 w-5 text-primary" />
-          <span className="font-display text-xl text-gold">{BUSINESS.name}</span>
+          <span className="font-display text-3xl tracking-wide text-gold">{BUSINESS.name}</span>
         </Link>
         <nav className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
