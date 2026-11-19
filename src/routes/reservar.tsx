@@ -57,7 +57,7 @@ function Reservar() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!serviceId || !barberId || !time) return toast.error("Elige servicio, barbero y hora");
+    if (!serviceId || !barberId || !time) return void toast.error("Elige servicio, barbero y hora");
     setSaving(true);
     const { data, error } = await supabase.rpc("book_appointment", {
       _barber: barberId, _service: serviceId, _starts: new Date(`${day}T${time}:00-05:00`).toISOString(),

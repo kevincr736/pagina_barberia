@@ -33,7 +33,7 @@ function Carrito() {
       _items: items.map((i) => ({ product_id: i.product_id, qty: i.qty })),
     });
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) return void toast.error(error.message);
     clear(); setDone(true);
   }
 
