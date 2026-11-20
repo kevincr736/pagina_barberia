@@ -6,14 +6,14 @@ const DAYS = ["D", "L", "M", "M", "J", "V", "S"];
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 export function DateCalendar({ value, min, onChange }: { value: string; min: string; onChange: (v: string) => void }) {
-  const [view, setView] = useState(() => { const d = new Date(`${value}T12:00:00`); return new Date(d.getFullYear(), d.getMonth(), 1); });
+  const [view, setView] = useState(() => { const d = new Date(`${value || min}T12:00:00`); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const start = new Date(view); start.setDate(1 - view.getDay());
   const cells = Array.from({ length: 42 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
   const minMonth = new Date(`${min}T12:00:00`);
   const canPrev = view.getFullYear() * 12 + view.getMonth() > minMonth.getFullYear() * 12 + minMonth.getMonth();
   const label = view.toLocaleDateString("es-CO", { month: "long", year: "numeric" });
   return (
-    <div className="w-full sm:w-[25rem] border border-border bg-background p-5">
+    <div className="w-full p-5">
       <div className="flex items-center justify-between">
         <h3 className="text-2xl">Selecciona fecha</h3>
         <div className="flex gap-1">
@@ -31,7 +31,7 @@ export function DateCalendar({ value, min, onChange }: { value: string; min: str
           const selected = v === value;
           return (
             <button type="button" key={v} disabled={!enabled} onClick={() => onChange(v)}
-              className={cn("mx-auto grid h-11 w-11 place-items-center rounded-full text-sm transition-colors",
+              className={cn("mx-auto grid h-10 w-10 place-items-center rounded-full text-sm transition-colors",
                 enabled ? "border border-border text-foreground hover:border-primary" : "text-muted-foreground/30",
                 selected && "border-primary bg-gold font-bold text-primary-foreground")}>
               {d.getDate()}

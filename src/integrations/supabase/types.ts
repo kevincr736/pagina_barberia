@@ -27,6 +27,7 @@ export type Database = {
           payment_type: string
           price: number
           service_id: string
+          service_names: string | null
           starts_at: string
           status: string
         }
@@ -42,6 +43,7 @@ export type Database = {
           payment_type?: string
           price?: number
           service_id: string
+          service_names?: string | null
           starts_at: string
           status?: string
         }
@@ -57,6 +59,7 @@ export type Database = {
           payment_type?: string
           price?: number
           service_id?: string
+          service_names?: string | null
           starts_at?: string
           status?: string
         }
@@ -350,6 +353,18 @@ export type Database = {
           _payment: string
           _phone: string
           _service: string
+          _starts: string
+        }
+        Returns: string
+      }
+      book_appointment_multi: {
+        Args: {
+          _barber: string
+          _email: string
+          _name: string
+          _payment: string
+          _phone: string
+          _services: string[]
           _starts: string
         }
         Returns: string

@@ -125,7 +125,7 @@ function Turnos() {
         {list.map((a) => (
           <div key={a.id} className="flex flex-col gap-3 border border-border bg-card p-4 md:flex-row md:items-center">
             <div className="font-display text-3xl text-primary">{new Date(a.starts_at).toLocaleString("es-CO", { dateStyle: day ? undefined : "short", hour: "2-digit", minute: "2-digit", timeZone: "America/Bogota" })}</div>
-            <div className="flex-1"><p className="font-semibold">{a.customer_name} · {a.customer_phone}</p><p className="text-sm text-muted-foreground">{nm(a.services)} con {nm(a.barbers)} · {cop(a.price)} · Pago: {payLabel[a.payment_type]} ({cop(a.amount_paid)} pagado)</p></div>
+            <div className="flex-1"><p className="font-semibold">{a.customer_name} · {a.customer_phone}</p><p className="text-sm text-muted-foreground">{a.service_names ?? nm(a.services)} con {nm(a.barbers)} · {cop(a.price)} · Pago: {payLabel[a.payment_type]} ({cop(a.amount_paid)} pagado)</p></div>
             <span className={`text-sm uppercase tracking-widest ${statusTone[a.status] ?? ""}`}>{a.status}</span>
             <div className="flex gap-2">
               {a.status === "pendiente" && <Button size="sm" variant="outline" onClick={() => setStatus(a, "confirmado")}>Confirmar</Button>}
