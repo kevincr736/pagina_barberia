@@ -283,7 +283,7 @@ function Publicaciones() {
     <div className="mt-6 grid gap-6 lg:grid-cols-[360px_1fr]">
       <form onSubmit={add} className="space-y-3 border border-primary bg-card p-5">
         <h2 className="text-3xl">Nueva publicación</h2>
-        <div className="flex gap-2">{[["articulo", "Artículo"], ["video", "Video"], ["foto", "Foto"]].map(([k, l]) => <Button key={k} type="button" size="sm" variant={f.kind === k ? "gold" : "outline"} className="flex-1" onClick={() => setF({ ...f, kind: k })}>{l}</Button>)}</div>
+        <div className="flex gap-2">{([["articulo", "Artículo"], ["video", "Video"], ["foto", "Foto"]] as const).map(([k, l]) => <Button key={k} type="button" size="sm" variant={f.kind === k ? "gold" : "outline"} className="flex-1" onClick={() => setF({ ...f, kind: k })}>{l}</Button>)}</div>
         <div><Label>Título</Label><Input required value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></div>
         <div><Label>Link de foto o video (YouTube, imagen, mp4)</Label><Input placeholder="https://..." value={f.media_url} onChange={(e) => setF({ ...f, media_url: e.target.value })} /></div>
         <div><Label>Texto</Label><Textarea rows={5} value={f.body} onChange={(e) => setF({ ...f, body: e.target.value })} /></div>

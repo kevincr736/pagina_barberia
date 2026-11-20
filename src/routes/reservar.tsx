@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { availableSlots, BUSINESS, cop, depositAmount } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { DateCalendar } from "@/components/date-calendar";
 
 export const Route = createFileRoute("/reservar")({
   head: () => ({ meta: [
@@ -109,14 +110,16 @@ function Reservar() {
           </div>
         </Step>
         <Step n={3} title="Fecha y hora">
-          <Input type="date" value={day} min={todayBogota()} onChange={(e) => { setDay(e.target.value); setTime(undefined); }} className="max-w-xs" />
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="grid gap-8 md:grid-cols-[auto_1fr]">
+          <DateCalendar value={day} min={todayBogota()} onChange={(v) => { setDay(v); setTime(undefined); }} />
+          <div className="flex flex-wrap content-start gap-2">
             {!service || !barberId ? <p className="text-sm text-muted-foreground">Primero elige servicio y barbero.</p>
               : slots.length === 0 ? <p className="text-sm text-muted-foreground">No hay horarios libres este día. Prueba otra fecha.</p>
               : slots.map((t) => (
                 <button type="button" key={t} onClick={() => setTime(t)}
                   className={cn("rounded-sm border border-border px-4 py-2 font-display text-xl transition-colors hover:border-primary", time === t && "bg-gold text-primary-foreground")}>{t}</button>
               ))}
+          </div>
           </div>
         </Step>
         <Step n={4} title="Tus datos y pago">
