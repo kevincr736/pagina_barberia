@@ -13,9 +13,9 @@ import { DateCalendar } from "@/components/date-calendar";
 
 export const Route = createFileRoute("/reservar")({
   head: () => ({ meta: [
-    { title: "Reservar turno — Navaja de Oro" },
+    { title: "Reservar turno — BarberSosa" },
     { name: "description", content: "Elige servicios, barbero y hora. Reserva tu turno en línea en segundos." },
-    { property: "og:title", content: "Reservar turno — Navaja de Oro" },
+    { property: "og:title", content: "Reservar turno — BarberSosa" },
     { property: "og:description", content: "Reserva tu turno en línea en segundos." },
   ] }),
   component: Reservar,

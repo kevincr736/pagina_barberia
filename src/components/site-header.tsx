@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, ShoppingBag, X, Scissors } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
+import logo from "@/assets/barbersosa-escudo.png.asset.json";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
@@ -22,7 +23,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2">
-          <Scissors className="h-5 w-5 text-primary" />
+          <img src={logo.url} alt="Escudo BarberSosa" className="h-12 w-12 object-contain" />
           <span className="font-display text-3xl tracking-wide text-gold">{BUSINESS.name}</span>
         </Link>
         <nav className="hidden items-center gap-7 md:flex">
@@ -59,6 +60,7 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-sm text-muted-foreground md:grid-cols-3">
         <div>
+          <img src={logo.url} alt="Escudo BarberSosa" className="h-24 w-24 object-contain" />
           <p className="font-display text-2xl text-gold">{BUSINESS.name}</p>
           <p className="mt-2">Barbería clásica con estilo moderno.</p>
         </div>

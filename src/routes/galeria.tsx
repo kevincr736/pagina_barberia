@@ -5,9 +5,9 @@ import { youtubeEmbed } from "@/lib/format";
 
 export const Route = createFileRoute("/galeria")({
   head: () => ({ meta: [
-    { title: "Galería, videos y artículos — Navaja de Oro" },
+    { title: "Galería, videos y artículos — BarberSosa" },
     { name: "description", content: "Mira nuestros cortes, videos y consejos de cuidado masculino." },
-    { property: "og:title", content: "Galería y artículos — Navaja de Oro" },
+    { property: "og:title", content: "Galería y artículos — BarberSosa" },
     { property: "og:description", content: "Cortes, videos y consejos de cuidado." },
   ] }),
   component: Galeria,

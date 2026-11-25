@@ -9,9 +9,9 @@ import { lovable } from "@/integrations/lovable/index";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [
-    { title: "Acceso — Navaja de Oro" },
+    { title: "Acceso — BarberSosa" },
     { name: "description", content: "Acceso al panel de administración." },
-    { property: "og:title", content: "Acceso — Navaja de Oro" },
+    { property: "og:title", content: "Acceso — BarberSosa" },
     { property: "og:description", content: "Acceso al panel de administración." },
   ] }),
   component: AuthPage,

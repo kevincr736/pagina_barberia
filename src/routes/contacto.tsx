@@ -5,9 +5,9 @@ import { BUSINESS } from "@/lib/format";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({ meta: [
-    { title: "Contacto — Navaja de Oro" },
-    { name: "description", content: "Dirección, horarios y WhatsApp de la barbería Navaja de Oro." },
-    { property: "og:title", content: "Contacto — Navaja de Oro" },
+    { title: "Contacto — BarberSosa" },
+    { name: "description", content: "Dirección, horarios y WhatsApp de la barbería BarberSosa." },
+    { property: "og:title", content: "Contacto — BarberSosa" },
     { property: "og:description", content: "Dirección, horarios y WhatsApp de la barbería." },
   ] }),
   component: Contacto,

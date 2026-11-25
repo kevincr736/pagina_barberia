@@ -1,5 +1,5 @@
 export const BUSINESS = {
-  name: "Navaja de Oro",
+  name: "BarberSosa",
   phone: "+57 300 000 0000",
   whatsapp: "573000000000",
   address: "Calle 85 #12-34, Bogotá",

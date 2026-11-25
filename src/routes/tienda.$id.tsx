@@ -9,9 +9,9 @@ import { cop } from "@/lib/format";
 
 export const Route = createFileRoute("/tienda/$id")({
   head: () => ({ meta: [
-    { title: "Producto — Navaja de Oro" },
-    { name: "description", content: "Detalle de producto de la tienda Navaja de Oro." },
-    { property: "og:title", content: "Producto — Navaja de Oro" },
+    { title: "Producto — BarberSosa" },
+    { name: "description", content: "Detalle de producto de la tienda BarberSosa." },
+    { property: "og:title", content: "Producto — BarberSosa" },
     { property: "og:description", content: "Detalle de producto con envío a domicilio." },
   ] }),
   component: Producto,

@@ -14,7 +14,7 @@ import { useSession } from "@/lib/auth";
 import { commission, cop } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Panel — Navaja de Oro" }, { name: "description", content: "Administración de la barbería." }, { property: "og:title", content: "Panel — Navaja de Oro" }, { property: "og:description", content: "Administración." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Panel — BarberSosa" }, { name: "description", content: "Administración de la barbería." }, { property: "og:title", content: "Panel — BarberSosa" }, { property: "og:description", content: "Administración." }, { name: "robots", content: "noindex" }] }),
   component: Admin,
 });
 

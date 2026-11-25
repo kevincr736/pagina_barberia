@@ -6,13 +6,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { BUSINESS, cop } from "@/lib/format";
 import hero from "@/assets/hero-barberia.jpg";
 import tools from "@/assets/herramientas.jpg";
+import logo from "@/assets/barbersosa-escudo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Navaja de Oro — Barbería premium en Bogotá" },
+      { title: "BarberSosa — Barbería premium en Bogotá" },
       { name: "description", content: "Cortes, fades y barbas con estilo. Agenda tu turno en línea con tu barbero favorito." },
-      { property: "og:title", content: "Navaja de Oro — Barbería premium" },
+      { property: "og:title", content: "BarberSosa — Barbería premium" },
       { property: "og:description", content: "Agenda tu turno en línea con tu barbero favorito." },
     ],
   }),
@@ -32,10 +33,11 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-fade" />
         <div className="absolute inset-0 -z-10 bg-bottom-fade" />
         <div className="mx-auto w-full max-w-7xl px-4 py-20">
+          <img src={logo.url} alt="Escudo BarberSosa" className="animate-rise mb-6 h-32 w-32 object-contain md:h-44 md:w-44" />
           <p className="eyebrow animate-rise">Barbería premium · Bogotá</p>
           <h1 className="animate-rise mt-4 text-[18vw] md:text-[9.5rem]">
-            <span className="block">Navaja</span>
-            <span className="block text-gold">de Oro</span>
+            <span className="block">Barber</span>
+            <span className="block text-gold">Sosa</span>
           </h1>
           <p className="animate-rise mt-6 max-w-md text-lg text-muted-foreground [animation-delay:150ms]">Precisión de campeón en cada corte. Elige tu barbero, tu hora y sal impecable.</p>
           <div className="animate-rise mt-10 flex flex-wrap gap-4 [animation-delay:300ms]">
