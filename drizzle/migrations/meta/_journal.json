@@ -29,6 +29,13 @@
       "when": 1795185395086,
       "tag": "0003_multi_service_booking",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795626631292,
+      "tag": "0004_service_category",
+      "breakpoints": true
     }
   ]
 }

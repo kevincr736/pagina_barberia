@@ -35,6 +35,7 @@ function Panel({ title, children, className }: { title: string; children: ReactN
 }
 
 function Reservar() {
+  const [cat, setCat] = useState<"hombre" | "mujer">("hombre");
   const [selected, setSelected] = useState<string[]>([]);
   const [barberId, setBarberId] = useState<string>();
   const [day, setDay] = useState<string>();
@@ -94,8 +95,16 @@ function Reservar() {
       <form onSubmit={submit} className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_400px]">
         <div>
           <h2 className="text-3xl">Selecciona servicios</h2>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            {(["hombre", "mujer"] as const).map((c) => (
+              <button type="button" key={c} onClick={() => setCat(c)}
+                className={cn("border p-3 font-display text-xl uppercase tracking-widest transition-colors", cat === c ? "border-primary bg-gold text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50")}>
+                {c === "hombre" ? "Barbería · Hombre" : "Belleza · Mujer"}
+              </button>
+            ))}
+          </div>
           <div className="mt-4 space-y-4">
-            {(services.data ?? []).map((s) => {
+            {(services.data ?? []).filter((s) => (s.category ?? "hombre") === cat).map((s) => {
               const on = selected.includes(s.id);
               return (
                 <button type="button" key={s.id} onClick={() => toggle(s.id)}

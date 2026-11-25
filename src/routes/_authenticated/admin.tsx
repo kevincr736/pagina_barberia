@@ -306,10 +306,10 @@ function Equipo() {
   const barbers = useQuery({ queryKey: ["admin-barbers"], queryFn: async () => (await sb.from("barbers").select("*").order("name")).data ?? [] });
   const services = useQuery({ queryKey: ["admin-services"], queryFn: async () => (await sb.from("services").select("*").order("price")).data ?? [] });
   const [b, setB] = useState({ name: "", bio: "", commission_pct: "50" });
-  const [s, setS] = useState({ name: "", description: "", price: "", duration_min: "30" });
+  const [s, setS] = useState({ name: "", description: "", price: "", duration_min: "30", category: "hombre" });
   const refresh = () => ["admin-barbers", "admin-services", "barbers", "services"].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
   async function addB(e: React.FormEvent) { e.preventDefault(); const { error } = await sb.from("barbers").insert({ ...b, commission_pct: Number(b.commission_pct) }); if (error) return void toast.error(error.message); setB({ name: "", bio: "", commission_pct: "50" }); refresh(); }
-  async function addS(e: React.FormEvent) { e.preventDefault(); const { error } = await sb.from("services").insert({ ...s, price: Number(s.price), duration_min: Number(s.duration_min) }); if (error) return void toast.error(error.message); setS({ name: "", description: "", price: "", duration_min: "30" }); refresh(); }
+  async function addS(e: React.FormEvent) { e.preventDefault(); const { error } = await sb.from("services").insert({ ...s, price: Number(s.price), duration_min: Number(s.duration_min) }); if (error) return void toast.error(error.message); setS({ name: "", description: "", price: "", duration_min: "30", category: "hombre" }); refresh(); }
   return (
     <div className="mt-6 grid gap-8 lg:grid-cols-2">
       <div>
@@ -333,7 +333,7 @@ function Equipo() {
         <p className="text-xs uppercase tracking-widest text-muted-foreground">Nombre · Precio · Minutos</p>
         <div className="mt-3 space-y-2">{(services.data ?? []).map((x) => (
           <div key={x.id} className="grid grid-cols-[1fr_110px_70px_auto] items-center gap-2 border border-border bg-card p-3">
-            <span>{x.name}</span>
+            <span>{x.name} <span className="text-xs uppercase text-primary">· {x.category}</span></span>
             <Input type="number" defaultValue={Number(x.price)} aria-label="Precio" onBlur={async (e) => { await sb.from("services").update({ price: Number(e.target.value) }).eq("id", x.id); refresh(); }} />
             <Input type="number" defaultValue={x.duration_min} aria-label="Minutos" onBlur={async (e) => { await sb.from("services").update({ duration_min: Number(e.target.value) }).eq("id", x.id); refresh(); }} />
             <Button size="sm" variant="outline" onClick={async () => { await sb.from("services").update({ active: !x.active }).eq("id", x.id); refresh(); }}>{x.active ? "Activo" : "Inactivo"}</Button>
@@ -342,6 +342,7 @@ function Equipo() {
           <Input required placeholder="Nombre" value={s.name} onChange={(e) => setS({ ...s, name: e.target.value })} />
           <Input placeholder="Descripción" value={s.description} onChange={(e) => setS({ ...s, description: e.target.value })} />
           <div className="grid grid-cols-2 gap-2"><Input required type="number" placeholder="Precio" value={s.price} onChange={(e) => setS({ ...s, price: e.target.value })} /><Input type="number" placeholder="Minutos" value={s.duration_min} onChange={(e) => setS({ ...s, duration_min: e.target.value })} /></div>
+          <select className="h-10 border border-input bg-background px-3 text-sm" value={s.category} onChange={(e) => setS({ ...s, category: e.target.value })}><option value="hombre">Hombre</option><option value="mujer">Mujer</option></select>
           <Button variant="gold">Agregar servicio</Button>
         </form>
       </div>
